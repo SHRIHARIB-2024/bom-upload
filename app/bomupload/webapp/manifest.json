@@ -1,0 +1,24 @@
+{
+  "sap.app": {
+    "id": "bomupload",
+    "type": "application",
+    "title": "BOM Upload"
+  },
+  "sap.ui": {
+    "technology": "UI5"
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "bomupload.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "app"
+    },
+    "dependencies": {
+      "libs": {
+        "sap.m": {},
+        "sap.ui.unified": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,87 @@
+<mvc:View
+  controllerName="bomupload.controller.App"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:u="sap.ui.unified">
+
+  <App>
+    <Page title="BOM Upload">
+      <content>
+        <VBox class="sapUiMediumMargin">
+
+          <Panel headerText="Upload BOM CSV">
+            <content>
+              <VBox class="sapUiSmallMargin">
+                <u:FileUploader
+                  id="fileUploader"
+                  fileType="csv"
+                  placeholder="Choose CSV file"
+                  buttonText="Browse"
+                  width="22rem" />
+
+                <HBox class="sapUiSmallMarginTop">
+                  <Button
+                    text="Upload"
+                    type="Emphasized"
+                    icon="sap-icon://upload"
+                    press=".onUpload" />
+
+                  <Button
+                    text="Refresh"
+                    icon="sap-icon://refresh"
+                    press=".loadData"
+                    class="sapUiSmallMarginBegin" />
+                </HBox>
+
+                <MessageStrip
+                  id="messageStrip"
+                  visible="false"
+                  showIcon="true"
+                  class="sapUiSmallMarginTop" />
+              </VBox>
+            </content>
+          </Panel>
+
+          <Title text="BOM Headers" level="H3" class="sapUiMediumMarginTop" />
+
+          <Table items="{/headers}">
+            <columns>
+              <Column><Text text="Material" /></Column>
+              <Column><Text text="Plant" /></Column>
+              <Column><Text text="Created At" /></Column>
+            </columns>
+            <items>
+              <ColumnListItem>
+                <cells>
+                  <Text text="{material}" />
+                  <Text text="{plant}" />
+                  <Text text="{createdAt}" />
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+
+          <Title text="BOM Items" level="H3" class="sapUiMediumMarginTop" />
+
+          <Table items="{/items}">
+            <columns>
+              <Column><Text text="Component" /></Column>
+              <Column><Text text="Quantity" /></Column>
+              <Column><Text text="Unit" /></Column>
+            </columns>
+            <items>
+              <ColumnListItem>
+                <cells>
+                  <Text text="{component}" />
+                  <Text text="{quantity}" />
+                  <Text text="{unit}" />
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+
+        </VBox>
+      </content>
+    </Page>
+  </App>
+</mvc:View>
